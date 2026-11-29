@@ -1,0 +1,21 @@
+# Reverse proxy. Public: 80 and 443 only. Admin UI: private Tailscale IP only.
+# Create the shared network once before the first start:
+#   docker network create npm_shared
+services:
+  app:
+    image: jc21/nginx-proxy-manager:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      # Never "81:81": Docker would bypass ufw and make the admin UI public.
+      - "${TAILSCALE_IP}:81:81"
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    networks:
+      - npm_shared
+
+networks:
+  npm_shared:
+    external: true

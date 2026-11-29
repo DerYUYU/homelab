@@ -1,0 +1,8 @@
+[Unit]
+Description=Nightly backup of the app stack
+Wants=network-online.target
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/stacks/app/backup.sh

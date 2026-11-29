@@ -1,0 +1,32 @@
+# An app stack behind the reverse proxy. No published ports at all:
+# the proxy reaches the frontend by container name inside npm_shared.
+services:
+  frontend:
+    image: ${APP_IMAGE_FRONTEND}
+    restart: unless-stopped
+    depends_on: [backend]
+    networks: [npm_shared]
+
+  backend:
+    image: ${APP_IMAGE_BACKEND}
+    restart: unless-stopped
+    env_file: .env            # secrets live here, never in git
+    depends_on: [mongo]
+    volumes:
+      - uploads:/app/uploads
+    networks: [npm_shared]
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    networks: [npm_shared]
+
+volumes:
+  uploads:
+  mongo-data:
+
+networks:
+  npm_shared:
+    external: true
