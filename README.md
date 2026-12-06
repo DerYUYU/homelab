@@ -19,6 +19,10 @@ the job search runs as a plain cron job.
 
 ## Architecture
 
+![Architecture: one public entry through the reverse proxy, everything administrative only in the tailnet, nightly backup pulled to my PC](docs/architecture.png)
+
+<details><summary>Same diagram as Mermaid</summary>
+
 ```mermaid
 flowchart TB
     U[Browser or app] -- "HTTPS 443" --> FW
@@ -43,6 +47,8 @@ flowchart TB
     BK -- "dump and uploads" --> DB
     PC -- "pulls a copy" --> BK
 ```
+
+</details>
 
 ## Access model
 

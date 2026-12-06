@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1400px;height:820px;background:radial-gradient(1200px 700px at 15% 0%,#1e1b4b,transparent),linear-gradient(135deg,#0f172a,#0b1220 55%,#082f49);font-family:'Segoe UI',Inter,system-ui,sans-serif;color:#e5e7eb;position:relative;overflow:hidden}
+.title{position:absolute;left:40px;top:28px}
+.title h1{font-size:34px;font-weight:700;letter-spacing:-.5px}
+.title p{font-size:16px;color:#94a3b8;margin-top:4px}
+.box{position:absolute;border-radius:12px;padding:12px 14px;background:#111827;border:1px solid #273244;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+.box b{display:block;font-size:15px;font-weight:600}
+.box span{display:block;font-size:12.5px;color:#9aa4b8;margin-top:3px;line-height:1.35}
+.pub{border-color:#f59e0b88}.pub b{color:#fcd34d}
+.tn{border-color:#34d39988}.tn b{color:#6ee7b7}
+.app{background:#161d2e}
+.frame{position:absolute;border-radius:18px;border:1.5px dashed #475569;background:rgba(15,23,42,.45)}
+.flabel{position:absolute;font-size:13px;color:#94a3b8;letter-spacing:.4px;text-transform:uppercase;font-weight:600}
+.ufw{position:absolute;left:350px;top:160px;width:44px;height:590px;border-radius:10px;background:linear-gradient(#7f1d1d,#450a0a);border:1px solid #ef444466;display:flex;align-items:flex-end;justify-content:center;padding-bottom:95px}
+.ufw div{transform:rotate(-90deg);white-space:nowrap;font-size:13px;font-weight:600;color:#fecaca;letter-spacing:.5px}
+svg{position:absolute;left:0;top:0}
+.lbl{font-size:12px;fill:#cbd5e1;font-family:'Segoe UI',system-ui,sans-serif}
+.legend{position:absolute;left:40px;bottom:26px;display:flex;gap:22px;font-size:13px;color:#94a3b8}
+.legend i{display:inline-block;width:26px;height:3px;border-radius:2px;vertical-align:4px;margin-right:7px}
+</style></head><body>
+<div class="title"><h1>homelab</h1><p>One VPS, one public door, everything administrative only in the tailnet.</p></div>
+
+<div class="box pub" style="left:40px;top:205px;width:230px"><b>Browser or app</b><span>anyone on the internet<br>HTTPS 443 only</span></div>
+<div class="box tn" style="left:40px;top:420px;width:230px"><b>My PC and phone</b><span>in the tailnet<br>WireGuard via Tailscale</span></div>
+
+<div class="frame" style="left:320px;top:120px;width:1045px;height:655px"></div>
+<div class="flabel" style="left:345px;top:131px">VPS &middot; Ubuntu 24.04 &middot; Docker</div>
+<div class="ufw"><div>ufw &middot; deny by default</div></div>
+
+<div class="box" style="left:440px;top:200px;width:260px"><b>Reverse proxy</b><span>Nginx Proxy Manager<br>TLS via DNS challenge<br>access list: tailnet only<br>admin UI bound to the tailnet IP</span></div>
+<div class="box tn" style="left:440px;top:430px;width:260px"><b>SSH</b><span>listens only on tailscale0<br>key authentication only</span></div>
+
+<div class="frame" style="left:740px;top:170px;width:595px;height:305px;border-color:#6366f1aa;background:rgba(49,46,129,.12)"></div>
+<div class="flabel" style="left:760px;top:180px;color:#a5b4fc">Docker network npm_shared</div>
+<div class="box app" style="left:765px;top:215px;width:165px"><b>App frontend</b><span>invoicing tool</span></div>
+<div class="box app" style="left:965px;top:215px;width:165px"><b>App API</b><span>business logic</span></div>
+<div class="box app" style="left:1165px;top:215px;width:150px"><b>MongoDB</b><span>not published</span></div>
+<div class="box app" style="left:765px;top:345px;width:165px"><b>Git server</b><span>self-hosted</span></div>
+<div class="box app" style="left:965px;top:345px;width:165px"><b>Password manager</b><span>self-hosted</span></div>
+
+<div class="box tn" style="left:765px;top:540px;width:300px"><b>MCP server for my notes</b><span>own network and own Tailscale node,<br>isolated from the shared network</span></div>
+<div class="box" style="left:1105px;top:540px;width:230px;border-color:#38bdf888"><b style="color:#7dd3fc">Nightly backup</b><span>systemd timer &middot; DB dump +<br>uploads &middot; keeps 14 days</span></div>
+
+<svg width="1400" height="820" viewBox="0 0 1400 820">
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker>
+<marker id="v" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a5b4fc"/></marker>
+<marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7dd3fc"/></marker>
+</defs>
+<!-- internet -> proxy -->
+<path d="M270,245 L436,245" stroke="#fbbf24" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text class="lbl" x="285" y="235">443</text>
+<!-- tailnet -> proxy -->
+<path d="M270,450 C330,450 360,300 436,300" stroke="#34d399" stroke-width="2.5" fill="none" marker-end="url(#g)"/>
+<!-- tailnet -> ssh -->
+<path d="M270,470 L436,470" stroke="#34d399" stroke-width="2.5" fill="none" marker-end="url(#g)"/>
+<text class="lbl" x="282" y="490">22 via tailnet</text>
+<!-- tailnet -> mcp -->
+<path d="M270,500 C330,500 340,600 761,600" stroke="#34d399" stroke-width="2.5" fill="none" marker-end="url(#g)"/>
+<!-- proxy -> network -->
+<path d="M700,262 L761,248" stroke="#a5b4fc" stroke-width="2.5" fill="none" marker-end="url(#v)"/>
+<path d="M700,300 C730,300 735,378 761,378" stroke="#a5b4fc" stroke-width="2.5" fill="none" marker-end="url(#v)"/>
+<path d="M700,330 C750,330 745,455 870,455 L1010,455 C1045,455 1047,445 1047,424" stroke="#a5b4fc" stroke-width="2.5" fill="none" marker-end="url(#v)"/>
+<!-- app chain -->
+<path d="M930,245 L961,245" stroke="#a5b4fc" stroke-width="2.5" fill="none" marker-end="url(#v)"/>
+<path d="M1130,245 L1161,245" stroke="#a5b4fc" stroke-width="2.5" fill="none" marker-end="url(#v)"/>
+<!-- backup -> mongo -->
+<path d="M1240,536 L1240,284" stroke="#7dd3fc" stroke-width="2.5" fill="none" stroke-dasharray="6 5" marker-end="url(#b)"/>
+<text class="lbl" x="1250" y="420">dump</text>
+<!-- PC pulls copy -->
+<path d="M1220,615 L1220,735 L155,735 L155,520" stroke="#7dd3fc" stroke-width="2.5" fill="none" stroke-dasharray="6 5" marker-end="url(#b)"/>
+<text class="lbl" x="560" y="726">my PC pulls a copy every day, so a lost VPS is not lost data</text>
+</svg>
+
+<div class="legend"><span><i style="background:#fbbf24"></i>public (80/443 only)</span><span><i style="background:#34d399"></i>tailnet only</span><span><i style="background:#a5b4fc"></i>internal Docker traffic</span><span><i style="background:#7dd3fc"></i>backup</span></div>
+</body></html>
